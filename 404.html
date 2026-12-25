@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-P/9fh53w2RyqeqoNgG2QAhKGrE8yX1wFEnTkN2r4ZsA='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Page not found — Ariel German</title>
+<meta name="description" content="There is no page at this address on arielgerman.com. Everything is on the home page.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<style>
+/* arielgerman.com, not found. Self-contained on purpose: this page can be served from any path,
+   so it loads no fonts, no images and no files of its own. Colours match index.html. */
+:root{--paper:#edf1e8;--band:#e0e8d9;--ink:#14201a;--muted:#4b5b51;--red:#b3261e}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101c17;--band:#1a2d23;--ink:#e7ede2;--muted:#a3b3a7;--red:#ff7a68}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;align-content:center;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 "Helvetica Neue",Arial,sans-serif}
+main{width:100%;max-width:44rem;margin-inline:auto;padding:3rem clamp(1rem,5.2vw,3rem)}
+h1,p,dl,dd{margin:0}
+.lab,dt{font:400 .8125rem/1.4 ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:.075em;text-transform:uppercase}
+.neq{display:grid;justify-items:start;row-gap:.35rem;color:var(--red)}
+.neq svg{display:block;width:4.5rem;height:4.5rem;fill:currentColor}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1{margin-top:2rem;font:700 clamp(2.25rem,1.3rem + 4.6vw,4rem)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.02em;text-wrap:balance}
+dl{margin-top:2rem;border-top:2px solid var(--ink);border-bottom:4px double var(--ink)}
+dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:.5rem;padding:.7rem 0}
+dl>div+div{border-top:1px solid var(--muted)}
+dl>div::after{content:"";order:2;flex:1;min-width:1.5rem;border-bottom:1px dotted var(--muted);transform:translateY(-.3em)}
+dt{order:1;color:var(--muted)}
+dd{order:3;font:700 1.375rem/1.2 Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums tabular-nums}
+.home{margin-top:2rem}
+a{display:inline-block;padding-block:.75rem;color:inherit;font:700 1.375rem/1.25 Georgia,"Times New Roman",serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:1px}
+@media (prefers-contrast:more){:root{--muted:var(--ink)}}
+</style>
+</head>
+<body>
+<main>
+  <p class="neq lab">
+    <span>Expected</span>
+    <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" focusable="false"><path d="M5 19h54v9H5zM5 36h54v9H5z"/><path d="M20.5 61 43.5 3" fill="none" stroke="currentColor" stroke-width="9"/></svg>
+    <span class="vh">does not equal</span>
+    <span>actual</span>
+  </p>
+  <h1>Nothing is posted at this address.</h1>
+  <dl>
+    <div><dt>Expected</dt><dd>a page</dd></div>
+    <div><dt>Actual</dt><dd>404</dd></div>
+  </dl>
+  <p class="home"><a href="https://arielgerman.com/">Back to arielgerman.com</a></p>
+</main>
+</body>
+</html>

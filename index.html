@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-HN2NFDHaHnUqpiVzYye/PT91THv6EOZhNcRoWC3whoo='; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ariel German — Engineer, operator, photographer</title>
+<meta name="description" content="Ariel German finds what’s actually broken and fixes it: point-of-sale software at CellSmart POS, payments at Modern Treasury, and now teams of AI agents.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://arielgerman.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ariel German">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://arielgerman.com/">
+<meta property="og:title" content="Ariel German">
+<meta property="og:description" content="Ariel German finds what’s actually broken and fixes it: point-of-sale software at CellSmart POS, payments at Modern Treasury, and now teams of AI agents.">
+<meta property="og:image" content="https://arielgerman.com/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The question “What’s actually broken here?” beside a red not-equals sign labelled expected and actual.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arielgerman.com/assets/og.png">
+<meta name="theme-color" content="#edf1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101c17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ag-mono.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* arielgerman.com: one file, no scripts. The page is set as a ledger:
+   posted | entry | figures. Black ink is posted, red ink does not reconcile. */
+
+/* ---------- fonts (self-hosted, subset; see assets/fonts/LICENSE.txt) ---------- */
+@font-face{font-family:"Besley";src:url(assets/fonts/besley.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(assets/fonts/libre-franklin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"AG Mono";src:url(assets/fonts/ag-mono.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/* Fallbacks tuned so the swap does not move the page. size-adjust: width of this page's text in the
+   web font over its width in the fallback; the overrides: the web font's ascent and descent divided by it.
+   One family per set of metrics: Georgia; T, Times and its twins; N, Noto Serif; D, DejaVu; Arial and its twins; R, Roboto. */
+@font-face{font-family:"Besley fallback";src:local("Georgia Bold"),local("Georgia-Bold");font-weight:550 900;size-adjust:105.5%;ascent-override:118.5%;descent-override:40.3%}
+@font-face{font-family:"Besley fallback";src:local("Georgia");font-weight:400 549;size-adjust:115.4%;ascent-override:108.3%;descent-override:36.8%}
+@font-face{font-family:"Besley fallback T";src:local("Times New Roman Bold"),local("Liberation Serif Bold"),local("Tinos Bold");font-weight:550 900;size-adjust:124.5%;ascent-override:100.4%;descent-override:34.1%}
+@font-face{font-family:"Besley fallback T";src:local("Times New Roman"),local("Liberation Serif"),local("Tinos"),local("Tinos Regular");font-weight:400 549;size-adjust:126.8%;ascent-override:98.6%;descent-override:33.5%}
+@font-face{font-family:"Besley fallback N";src:local("Noto Serif Bold");font-weight:550 900;size-adjust:107%;ascent-override:116.8%;descent-override:39.7%}
+@font-face{font-family:"Besley fallback N";src:local("Noto Serif"),local("Noto Serif Regular");font-weight:400 549;size-adjust:106.4%;ascent-override:117.5%;descent-override:39.9%}
+@font-face{font-family:"Besley fallback D";src:local("DejaVu Serif Bold");font-weight:550 900;size-adjust:96.5%;ascent-override:129.5%;descent-override:44%}
+@font-face{font-family:"Besley fallback D";src:local("DejaVu Serif");font-weight:400 549;size-adjust:98.6%;ascent-override:126.8%;descent-override:43.1%}
+@font-face{font-family:"Franklin fallback";src:local("Arial"),local("Liberation Sans"),local("Arimo"),local("Arimo Regular");size-adjust:103.6%;ascent-override:93.2%;descent-override:23.7%}
+@font-face{font-family:"Franklin fallback R";src:local("Roboto"),local("Roboto Regular");size-adjust:104%;ascent-override:92.9%;descent-override:23.7%}
+@font-face{font-family:"Franklin fallback D";src:local("DejaVu Sans");size-adjust:91.1%;ascent-override:106%;descent-override:27%}
+
+/* ---------- tokens ---------- */
+:root{
+  --paper:#edf1e8;   /* ledger paper */
+  --band:#e0e8d9;    /* green-bar tint */
+  --ink:#14201a;     /* black ink: posted */
+  --muted:#4b5b51;   /* secondary text */
+  --rule:#a9b8a9;    /* hairlines */
+  --red:#b3261e;     /* red ink: does not reconcile */
+  --plate:#14201a;   /* ground of the photography plate */
+  --plate-ink:#edf1e8;
+  --plate-muted:#a9b8a9;
+  --plate-rule:#3b4b42;
+  --display:"Besley","Besley fallback","Besley fallback T","Besley fallback N","Besley fallback D",Georgia,"Times New Roman",serif;
+  --text:"Libre Franklin","Franklin fallback","Franklin fallback R","Franklin fallback D","Helvetica Neue",Arial,sans-serif;
+  --mono:"AG Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  /* type steps: machine voice, text, entry titles and ledes, posted figures, section titles */
+  --fs-voice:.8125rem;
+  --fs-text:1.0625rem;
+  --fs-entry:1.25rem;
+  --fs-fig:1.5rem;
+  --fs-title:clamp(1.75rem,1.35rem + 2.67vw,3.75rem);
+  --gutter:clamp(16px,5.2vw,3rem);  /* the floor is in px: enlarged text must not narrow the sheet */
+  /* capped in vw, so enlarging rem cannot crush the entry column */
+  --c1:min(6.5rem,15vw);     /* posted column */
+  --c2:min(13.5rem,20.5vw);  /* layer names, in the AI table */
+  --c3:min(20rem,30.3vw);    /* figures column; fits the longest dateline */
+  --gap:min(1.5rem,3.5vw);
+  --sec:clamp(2.75rem,9vw,6rem);  /* space above a section */
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#101c17;  /* book cloth */
+    --band:#1a2d23;
+    --ink:#e7ede2;
+    --muted:#a3b3a7;
+    --rule:#34453b;
+    --red:#ff7a68;
+    --plate:#050807;
+    --plate-ink:#e7ede2;
+    --plate-muted:#a3b3a7;
+    --plate-rule:#2a3830;
+  }
+  body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+}
+/* more contrast on request: secondary text and hairlines step up to the ink */
+@media (prefers-contrast:more){
+  :root{--muted:var(--ink);--rule:var(--ink);--plate-muted:var(--plate-ink);--plate-rule:var(--plate-ink)}
+}
+
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-text)/1.58 var(--text);font-synthesis:none;font-kerning:normal;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,pre{margin:0}
+ol,ul{padding:0;list-style:none}
+p,li,dd{text-wrap:pretty}
+h2,h3,h4{text-wrap:balance}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:1px}
+::selection{background:var(--ink);color:var(--paper)}
+[id]{scroll-margin-top:1.25rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sprite{position:absolute;width:0;height:0}
+.mk{display:block;fill:currentColor}
+.wrap{max-width:78rem;margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:var(--gutter);top:-4rem;z-index:2;padding:1rem 1.1rem;background:var(--ink);color:var(--paper);font:400 var(--fs-voice)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.skip:focus{top:.5rem}
+/* the arrow after a link: decoration, aria-hidden in the markup, never underlined */
+.ar{display:inline-block;margin-left:.35em;font-family:var(--mono);font-weight:400}
+
+/* machine-printed voice: column heads, labels, references */
+.heads,.folio,.figs dt,.see,.lab,.mast nav a,.neq,.memo figcaption,.out,.aside,.cap,.plates figcaption,.links .u,.close{font:400 var(--fs-voice)/1.4 var(--mono);font-feature-settings:"ss04"}
+.heads,.folio,.figs dt,.lab,.mast nav a,.neq,.eq,.see b,.plates figcaption{letter-spacing:.075em;text-transform:uppercase}
+.heads,.folio,.figs dt,.lab,.see b,.memo figcaption{color:var(--muted)}
+/* posted figures: Clarendon numerals, tabular */
+.yr,.no,.dates,.figs dd{font-family:var(--display);font-variant-numeric:lining-nums tabular-nums;font-weight:600}
+
+/* ---------- masthead ---------- */
+.mast{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;column-gap:2rem;padding-top:.9rem;padding-bottom:.25rem}
+.mast::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);bottom:0;height:6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.mast h1{font:700 var(--fs-fig)/1.15 var(--display);letter-spacing:-.01em}
+.mast .desc{line-height:1.4;color:var(--muted)}
+.mast nav{flex:1 1 100%}
+.mast nav ul{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:.75rem}
+/* a nav label's target reaches into the free space beside it, at most .9rem a side */
+.mast nav a{--reach:clamp(0px,(100vw - 2*var(--gutter) - 14.5rem)/6,.9rem);display:inline-flex;align-items:center;min-height:2.75rem;margin-inline:calc(-1*var(--reach));padding-inline:var(--reach);text-decoration:none;color:var(--ink)}
+.mast nav a:hover{text-decoration:underline;text-decoration-thickness:1px}
+
+/* ---------- hero: the entry that does not reconcile ---------- */
+.hero{padding-top:clamp(1.25rem,4.6vw,3.25rem)}
+.top{position:relative}
+.thesis{font:700 min(18vw,5.75rem)/.92 var(--display);letter-spacing:-.03em;margin-left:-.012em}
+.thesis .w{display:block}
+/* small screens: sized in vw like the headline, so enlarged text cannot push the mark into it */
+.neq{position:absolute;right:0;bottom:.2em;display:grid;justify-items:end;row-gap:.3em;color:var(--red);font-size:min(var(--fs-voice),3.75vw);line-height:1.2;letter-spacing:.05em}
+.neq svg{display:block;width:min(3.6rem,15vw);height:min(3.6rem,15vw)}
+.hero .heads{margin-top:1.1rem}
+.first{padding:.8rem 0 1.25rem;border-bottom:1px solid var(--ink)}
+.first>.yr{display:none}
+.first>.v{margin-top:0}
+.lede{max-width:37rem}
+.first .lede{font-size:var(--fs-entry);line-height:1.46}
+/* the two ways out, on the first screen */
+.out{display:flex;flex-wrap:wrap;column-gap:1.75rem;margin-top:.2rem;line-height:1.5;letter-spacing:.02em}
+.out a{display:inline-block;padding-block:.8rem}
+.memo{border-top:1px solid var(--rule);padding-top:.9rem}
+.memo pre{font:400 clamp(.75rem,3.6vw,var(--fs-voice))/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.memo code{font:inherit}
+.nb{white-space:nowrap}
+/* keeps a pair of words together, but can still wrap inside if it must */
+.nw{display:inline-block;max-width:100%}
+a .nw{text-decoration:inherit}
+.memo figcaption{margin-top:.45rem;letter-spacing:.02em}
+
+/* ---------- ledger grid ---------- */
+/* column heads sit on a green bar that runs the width of the sheet. Where entries stack there are
+   no columns to name: the bar stays as a slim band, the words wait for 44rem */
+.heads{height:.625rem;border-image:conic-gradient(var(--band) 0 0) fill 0/0/0 100vmax}
+.heads span{display:none}
+.row>*+*{margin-top:.45rem}
+.row>.x{margin-top:1rem}
+.yr,.no{font-size:var(--fs-fig);line-height:1.15}
+h3,h4{font:650 var(--fs-entry)/1.22 var(--display);letter-spacing:-.008em}
+.entries{border-bottom:1px solid var(--ink)}
+/* small screens: the posted year or number runs in at the head of the title; text and figures go full width beneath */
+.entries>li{padding:.85rem 0 1.05rem;border-top:1px solid var(--rule)}
+.entries>li:first-child{border-top:0}
+.layers{border-bottom-color:var(--rule)}
+.entries>li:target{background:var(--band);box-shadow:-.6rem 0 0 var(--band),.6rem 0 0 var(--band)}
+.entries>li>*{margin-top:0}
+.entries .yr,.entries .no{float:left;margin:-.09rem .65rem 0 0;line-height:1}
+.entries .v>p,.layers p{margin-top:.35rem;max-width:34.5rem}
+.entries .x{margin-top:.8rem}
+
+/* figures: label, dotted leader, amount */
+.figs{display:grid;row-gap:.5rem}
+.figs>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:.5rem}
+.figs>div::after{content:"";order:2;flex:1;min-width:1.5rem;border-bottom:1px dotted var(--muted);transform:translateY(-.3em)}
+.figs dt{order:1}
+.figs dd{order:3;font-size:var(--fs-fig);line-height:1;white-space:nowrap}
+
+/* posting references, in columns: one that wraps lands under the first */
+.see{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.6rem;align-items:baseline;line-height:1.5}
+.see b{font-weight:400}
+.see>span{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(9.25rem,100%),1fr));column-gap:.5rem}
+.see a{display:block;width:fit-content;max-width:100%;padding-block:.78rem;overflow-wrap:anywhere;text-decoration-color:var(--rule)}
+.see a:only-child{grid-column:1/-1}
+.see a:hover{text-decoration-color:currentColor}
+.entries .see{margin:0 0 -.55rem}
+.ref{text-wrap:balance}
+.ref a{display:block;width:fit-content;padding-block:.75rem}
+.entries .ref{margin:.1rem 0 -.55rem}
+
+/* ---------- sections ---------- */
+.sec{padding-top:var(--sec)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-items:baseline;border-top:2px solid var(--ink);padding-top:.7rem;margin-bottom:1.25rem}
+.head>*{grid-column:1/-1}
+.head>.folio{grid-column:1;grid-row:1}
+.head>.dates{grid-column:2;grid-row:1;justify-self:end;text-align:right;font-size:var(--fs-text);line-height:1.3}
+h2{font:700 var(--fs-title)/1.04 var(--display);letter-spacing:-.022em;margin-top:.6rem}
+/* under a title: what the company is, plainly; then the arc of the job, the key line */
+.what{margin-top:.5rem;color:var(--muted)}
+.arc{font:600 var(--fs-entry)/1.25 var(--display);letter-spacing:-.008em;margin-top:.75rem;text-wrap:balance}
+.head>.lede{margin-top:.9rem}
+h3.sub{margin:2rem 0 .8rem}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.75rem;border-bottom:4px double var(--ink);padding:.8rem 0 .75rem}
+.total>*{margin-top:0}
+.total .x{flex:0 0 100%;margin-top:.5rem}
+
+/* notes: label in the posted column */
+.notes{border-bottom:1px solid var(--ink)}
+.note{padding:.9rem 0 1.05rem;border-top:1px solid var(--rule)}
+.note:first-child{border-top:0}
+.note>.v{max-width:34.5rem}
+
+/* T-account: the question is its title; found on the left in black, still open on the right in red */
+.tacct{margin-top:2.25rem}
+.tacct h3{font-size:var(--fs-fig);line-height:1.15;padding-bottom:.7rem;border-bottom:2px solid var(--ink)}
+.tacct h4{padding:.8rem 0 .7rem}
+.tacct .open h4{margin-top:.9rem;border-top:1px solid var(--ink)}
+.tacct li{display:grid;grid-template-columns:1.15rem minmax(0,1fr);column-gap:.75rem;padding:.65rem 0 .7rem;border-top:1px solid var(--rule)}
+.tacct .mk{width:1.15rem;height:1.15rem;margin-top:.26rem}
+.tacct .open .mk{color:var(--red)}
+
+/* ---------- photography plate ---------- */
+/* its rules show only in the dark theme, where the plate is the deepest ground on the page */
+.plate{margin-top:var(--sec);padding-block:clamp(2rem,6vw,4.5rem);border-block:1px solid var(--ink);background:var(--plate);color:var(--plate-ink)}
+/* the plate's one device: four corner marks, as in a viewfinder, around everything on it; they stand in for the head rule */
+.frame{--m:1.25rem;--l:linear-gradient(currentColor 0 0) no-repeat;margin-inline:calc(var(--gutter)/-2);padding:1.75rem calc(var(--gutter)/2) 1.5rem;background:var(--l) 0 0/var(--m) 1px,var(--l) 0 0/1px var(--m),var(--l) 100% 0/var(--m) 1px,var(--l) 100% 0/1px var(--m),var(--l) 0 100%/var(--m) 1px,var(--l) 0 100%/1px var(--m),var(--l) 100% 100%/var(--m) 1px,var(--l) 100% 100%/1px var(--m)}
+.plate .head{border-top:0;padding-top:0;margin-bottom:0}
+.plate .folio,.cap span,.plates figcaption{color:var(--plate-muted)}
+.plate h2{font-weight:660}
+.plate .head>.dates{font:400 var(--fs-voice)/1.4 var(--mono);font-feature-settings:"ss04";letter-spacing:.075em;text-transform:uppercase;color:var(--plate-muted)}
+.aside{margin-top:.5rem;letter-spacing:.02em}
+.big{font:500 clamp(1.5rem,1.08rem + 1.72vw,2.625rem)/1.14 var(--display);letter-spacing:-.015em;margin-top:1.1rem;max-width:20.5em;text-wrap:balance}
+.plate .rest{margin-top:1.1rem;max-width:37rem}
+/* the photo site's five sections as one caption row: it reads the same under three photographs or six.
+   Items never break inside; where the row wraps, the lines are balanced (no item left alone) */
+.cap{margin-top:1.6rem;line-height:1.77;letter-spacing:.02em;word-spacing:1rem;text-wrap:balance}
+.cap li{display:inline-block;white-space:nowrap;word-spacing:normal}
+.cta{margin-top:.75rem}
+.cta a{display:inline-block;max-width:100%;padding-block:.6rem;font:620 var(--fs-entry)/1.25 var(--display);letter-spacing:-.01em;text-decoration-thickness:2px;text-underline-offset:.22em}
+.cta a:hover{text-decoration-thickness:3px}
+/* photographs, when they arrive: a list of 3 to 6 figures before the caption row */
+.plates{--n:2;--g:.75rem;margin-top:2rem;display:flex;flex-wrap:wrap;gap:1.25rem var(--g)}
+.plates li{flex:0 0 calc((100% - (var(--n) - 1)*var(--g))/var(--n))}
+.plates img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--plate-rule)}
+.plates figcaption{margin-top:.5rem}
+.plates li:first-child:nth-last-child(odd){flex-basis:100%}
+.plates li:first-child:nth-last-child(odd) img{aspect-ratio:3/2}
+.plates+.cap{margin-top:1.25rem;padding-top:.75rem;border-top:1px solid var(--plate-rule)}
+
+/* ---------- elsewhere ---------- */
+.links{border-top:1px solid var(--ink)}
+.links li{border-bottom:1px solid var(--rule)}
+.links a{display:grid;grid-template-columns:minmax(0,1fr);align-items:baseline;padding:.9rem 0 .95rem;text-decoration:none}
+.links .n{font:650 var(--fs-entry)/1.2 var(--display);letter-spacing:-.008em}
+.links .ar{font-size:var(--fs-text)}
+.links .u{line-height:1.5;letter-spacing:.01em;color:var(--muted);overflow-wrap:anywhere}
+.links a:hover .n{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+
+/* ---------- colophon: the closing balance ---------- */
+.colophon{padding-top:var(--sec);padding-bottom:2.5rem}
+.colophon .head{margin-bottom:1.25rem}
+.colophon h2{font-size:var(--fs-entry);letter-spacing:-.01em}
+.words{max-width:34.5rem}
+.colophon .lab{display:block}
+.colophon .figs{margin-top:.6rem}
+.close{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:end;margin-top:1.75rem;border-top:4px double var(--ink);padding-top:1.1rem;line-height:1.5;letter-spacing:.02em}
+.close>.eq{grid-column:2;grid-row:1/3}
+.close>.cr{grid-column:1;grid-row:1}
+.close>.up{grid-column:1;grid-row:2;margin-bottom:-.75rem}
+.eq{display:grid;justify-content:start;row-gap:.3rem;line-height:1.4}
+.eq .mk{width:3rem;height:3rem}
+.close a{display:inline-flex;align-items:center;min-height:2.75rem}
+
+/* ---------- from 44rem: posted | entry ---------- */
+@media screen and (min-width:44rem){
+  .mast{padding-top:1.1rem;padding-bottom:.75rem}
+  .mast nav{flex:0 1 auto}
+  .mast nav ul{justify-content:flex-end;column-gap:1.9rem}
+  .mast nav a{--reach:.9rem;align-items:flex-end}
+  .top{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:end}
+  .thesis{font-size:min(9.6vw,7.9rem)}
+  .thesis .w{display:inline}
+  .thesis .ln{display:block}
+  .neq{position:static;justify-items:start;row-gap:.3rem;margin-bottom:.9rem;font-size:var(--fs-voice);line-height:1.4;letter-spacing:.075em}
+  .neq svg{width:clamp(4.25rem,8.6vw,6.5rem);height:clamp(4.25rem,8.6vw,6.5rem)}
+  .heads{display:grid;grid-template-columns:var(--c1) minmax(0,1fr);column-gap:var(--gap);height:auto;padding:.5rem 0 .45rem}
+  .heads span:not(:last-child){display:block}
+  .hero .heads{margin-top:2.25rem}
+  .first{padding:1rem 0 1.25rem}
+  .first>.yr{display:block}
+  .row,.entries>li{display:grid;grid-template-columns:var(--c1) minmax(0,1fr);column-gap:var(--gap);align-items:baseline}
+  .row>*+*{margin-top:0}
+  .row>.k{grid-column:1}
+  .row>.v,.layers h4,.layers p{grid-column:2}
+  .row>.x{grid-column:2;margin:1.1rem 0 0}
+  .entries>li{padding:1.15rem 0 1.5rem}
+  .entries .yr,.entries .no{margin:0;line-height:1.15}
+  .note{padding:1.1rem 0 1.4rem}
+  .tacct li{padding:.8rem 0 .85rem}
+  h3.sub{margin:2.5rem 0 .9rem}
+  .entries .see{margin:.35rem 0 -.6rem}
+  .entries .ref{margin:.4rem 0 -.6rem}
+  .head{grid-template-columns:var(--c1) minmax(0,1fr);column-gap:var(--gap);padding-top:.85rem;margin-bottom:2.25rem}
+  .head>*{grid-column:2}
+  .head>.dates{grid-row:auto;justify-self:start;text-align:left;font-size:var(--fs-fig);line-height:1.15;margin-top:.5rem}
+  h2{margin-top:0}
+  .head>.lede{font-size:var(--fs-entry);line-height:1.46;margin-top:1.1rem}
+  h3.sub,.tacct,.cap,.cta,.plates{margin-left:calc(var(--c1) + var(--gap))}
+  .tacct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:3.25rem}
+  .tacct>div{display:contents}
+  .tacct h3{grid-column:1/-1;text-align:center}
+  .tacct h4{grid-row:2;padding-right:1.5rem}
+  .tacct ul{grid-row:3;padding:0 1.5rem .5rem 0}
+  .tacct .open h4{margin-top:0;border-top:0;padding-left:1.5rem;border-left:1px solid var(--ink)}
+  .tacct .open ul{padding:0 0 .5rem 1.5rem;border-left:1px solid var(--ink)}
+  .frame{--m:1.75rem;padding-block:2.25rem 2rem}
+  /* three to a row; four sit two by two, five as two over three */
+  .plates{--n:3;--g:1rem}
+  .plates li:first-child:nth-last-child(n){flex-basis:calc((100% - (var(--n) - 1)*var(--g))/var(--n))}
+  .plates li:first-child:nth-last-child(n) img{aspect-ratio:4/5}
+  .plates li:first-child:nth-last-child(4),.plates li:first-child:nth-last-child(4)~li,.plates li:first-child:nth-last-child(5),.plates li:first-child:nth-last-child(5)+li{--n:2}
+  .links a{grid-template-columns:var(--c1) minmax(0,1fr);column-gap:var(--gap)}
+  .links .n,.links .u{grid-column:2}
+}
+
+/* ---------- from 66rem: posted | entry | figures ---------- */
+@media screen and (min-width:66rem){
+  :root{--fs-text:1.125rem;--fs-entry:1.375rem;--fs-fig:1.75rem;--fs-title:min(4.17vw,3.75rem);--c1:min(9rem,13.7vw);--gap:min(2.5rem,3.8vw)}
+  .heads{grid-template-columns:var(--c1) minmax(0,1fr) var(--c3)}
+  .heads span:last-child{display:block}
+  .first{padding:1.4rem 0 .5rem}
+  .row,.entries>li{grid-template-columns:var(--c1) minmax(0,1fr) var(--c3)}
+  .row>.x{grid-column:3;margin-top:0}
+  .memo{border-top:0;padding-top:.35rem}
+  .entries>li{padding:1.4rem 0 1.75rem}
+  .head{grid-template-columns:var(--c1) minmax(0,1fr) var(--c3);margin-bottom:2.5rem}
+  .head>.dates{grid-column:3;grid-row:1;margin-top:0}
+  .plate .head>.dates{grid-column:2;grid-row:auto;margin-top:.5rem}
+  .head>.big,.solo>h2{grid-column:2/-1}
+  .see{display:block}
+  .see b{display:none}
+  .see>span{display:block}
+  .see a,.ref a{padding-block:.15rem}
+  .entries .see,.entries .ref{margin:0}
+  .tacct li{text-wrap:balance}
+  /* the sheet's vertical rules */
+  .entries>li,.total,.first,.note{position:relative}
+  .entries>li::before,.total::before,.first::before,.note::before,.entries>li::after,.total::after,.first::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--c1) + var(--gap)/2);width:1px;background:var(--rule)}
+  .entries>li::after,.total::after,.first::after{left:auto;right:calc(var(--c3) + var(--gap)/2)}
+  .layers>li::after{right:auto;left:calc(var(--c1) + var(--c2) + var(--gap)*1.5)}
+  /* line items: no. | layer | how it works */
+  .layers>li,.heads.l3{grid-template-columns:var(--c1) var(--c2) minmax(0,1fr)}
+  .layers p{grid-column:3;grid-row:1;margin-top:0;max-width:35rem}
+  .total{padding:1rem 0 .9rem}
+  .frame{--m:2rem;padding-block:2.5rem 2.25rem}
+  /* room for four or five in one row */
+  .plates li:first-child:nth-last-child(4),.plates li:first-child:nth-last-child(4)~li{--n:4}
+  .plates li:first-child:nth-last-child(5),.plates li:first-child:nth-last-child(5)~li{--n:5}
+  .links a{grid-template-columns:var(--c1) minmax(0,1fr) var(--c3)}
+  .links .u{grid-column:3}
+  .close{grid-template-columns:var(--c1) minmax(0,1fr) var(--c3);column-gap:var(--gap)}
+  .close>.eq{grid-column:3;grid-row:1}
+  .close>.cr{margin-right:calc(-1*var(--gap))}
+  .close>.up{grid-column:2;grid-row:1}
+}
+/* a touch screen keeps full-height targets on the wide layout too; the margins take the padding back, so rows keep their baseline */
+@media screen and (min-width:66rem) and (any-pointer:coarse){
+  .see a,.ref a{padding-block:.78rem}
+  .entries .see,.entries .ref{margin-block:-.78rem}
+}
+
+/* ---------- dark: light type on a dark ground reads heavier, so the Clarendon steps down ---------- */
+@media (prefers-color-scheme:dark){
+  .thesis,h2,.mast h1{font-weight:660}
+  h3,h4,.links .n,.cta a{font-weight:620}
+}
+
+/* ---------- the one motion moment: rule the page, then strike the equals sign ---------- */
+@media screen and (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @keyframes rule{from{transform:scaleX(0)}}
+  @keyframes bar{from{clip-path:inset(0 100vmax 0 -100vmax)}to{clip-path:inset(0 -100vmax)}}
+  @keyframes drop{from{transform:scaleY(0)}}
+  @keyframes strike{from{stroke-dashoffset:1}}
+  @keyframes blot{from{color:var(--ink)}}
+  .mast::after{transform-origin:0 50%;animation:rule .8s cubic-bezier(.3,0,.1,1) both}
+  .hero .heads{animation:bar .8s .12s cubic-bezier(.3,0,.1,1) both}
+  .first::before,.first::after{transform-origin:50% 0;animation:drop .5s .62s cubic-bezier(.3,0,.1,1) both}
+  .neq{animation:blot .2s 1.25s both}
+  .neq .slash{stroke-dasharray:1;animation:strike .34s 1.12s cubic-bezier(.6,0,.2,1) both}
+}
+
+/* ---------- print: a plain two-page record, black ink only ---------- */
+@media print{
+  @page{margin:10mm 14mm}
+  :root{--paper:#fff;--band:#fff;--ink:#000;--muted:#444;--rule:#aaa;--red:#000;--plate:#fff;--plate-ink:#000;--plate-muted:#444;--plate-rule:#aaa;--c1:4.9rem;--gap:.9rem;--fs-voice:.62rem;--fs-text:1rem;--fs-entry:1.05rem;--fs-fig:1.05rem;--fs-title:1.5rem}
+  html{font-size:8.5pt}
+  body{line-height:1.31}
+  .skip,.mast nav,.heads,.see,.up,.memo,.cap,.plates,.ar,.colophon .head,.colophon .x{display:none}
+  .wrap{max-width:none;padding-inline:0}
+  a{text-decoration:none}
+  .mast{padding:0 0 .45rem}
+  .mast::after{left:0;right:0;height:4px;border-top-width:2px}
+  .hero{padding-top:.8rem}
+  .top{display:flex;justify-content:space-between;align-items:flex-end}
+  .thesis{font-size:2.5rem;letter-spacing:-.02em;margin:0}
+  .thesis .w{display:inline}
+  .neq{position:static;font-size:.55rem;row-gap:.1rem}
+  .neq svg{width:1.7rem;height:1.7rem}
+  .first{border-top:1px solid var(--ink);margin-top:.35rem;padding:.35rem 0 .4rem}
+  .first>.yr{display:block}
+  .first .lede{font-size:1.08rem;line-height:1.31}
+  .out{margin-top:.2rem;column-gap:1.2rem;line-height:1.31}
+  .out a,.ref a{padding:0}
+  /* posted | entry | figures; the figures column is only as wide as its figures */
+  .row,.entries>li,.head,.close{display:grid;grid-template-columns:var(--c1) minmax(0,1fr) auto;column-gap:var(--gap);align-items:baseline}
+  .row>*+*{margin-top:0}
+  .row>.k{grid-column:1}
+  .row>.v{grid-column:2}
+  .row>.x{grid-column:3;margin:0}
+  .row>.ref{grid-column:2;margin:.15rem 0 0}
+  .entries .v>p,.layers p,.note>.v,.words,.lede,.plate .rest{max-width:45rem}
+  .sec,.colophon,.plate{margin-top:0;padding:.42rem 0 0}
+  .head{border-top-width:1.5px;padding-top:.3rem;margin-bottom:.35rem;break-inside:avoid}
+  h3,h4{break-after:avoid}
+  .head>*{grid-column:2}
+  .head>.dates{grid-column:3;grid-row:1;font-size:1rem;margin-top:0}
+  .what{margin-top:.15rem}
+  .arc{font-size:1rem;margin-top:.1rem}
+  .head>.lede{margin-top:.3rem}
+  .head>.big,.solo>h2{grid-column:2/-1}
+  h2{margin-top:0}
+  h3.sub{margin:.5rem 0 .3rem calc(var(--c1) + var(--gap))}
+  .entries{border-top:1px solid var(--ink)}
+  .entries>li,.note{padding:.2rem 0 .28rem;break-inside:avoid}
+  .entries .v>p,.layers p{margin-top:.05rem}
+  .figs{row-gap:.15rem}
+  .figs>div::after{min-width:.5rem}
+  .total{padding:.3rem 0;border-bottom-width:3px}
+  /* habits and layers run two-up to save paper */
+  .num{display:grid;grid-template-columns:1fr 1fr;column-gap:1.6rem}
+  .num>li{grid-template-columns:1.5rem minmax(0,1fr);column-gap:.4rem;align-content:start}
+  .num>li:nth-child(2){border-top:0}
+  .num .v,.layers h4,.layers p{grid-column:2}
+  .entries .yr,.entries .no{margin:0;line-height:1.15}
+  .tacct{margin:.55rem 0 0 calc(var(--c1) + var(--gap));display:grid;grid-template-columns:1fr 1fr;column-gap:1.6rem}
+  .tacct>div{display:block}
+  .tacct h3{grid-column:1/-1;font-size:1.05rem;border-bottom-width:1px;padding-bottom:.2rem}
+  .tacct h4,.tacct .open h4{margin:0;padding:.25rem 0 .2rem;border:0}
+  .tacct li{padding:.2rem 0 .24rem;column-gap:.4rem;grid-template-columns:.8rem minmax(0,1fr)}
+  .tacct .mk{width:.8rem;height:.8rem;margin-top:.2rem}
+  .plate{border:0}
+  .frame{margin:0;padding:0;background:none}
+  .plate .head{border-top:1.5px solid var(--ink);padding-top:.3rem}
+  .aside{grid-column:3;grid-row:2;margin:0}
+  .big{font-size:1.2rem;margin-top:.3rem;max-width:none}
+  .plate .rest{margin-top:.3rem}
+  .cta{margin:.3rem 0 0 calc(var(--c1) + var(--gap))}
+  .cta a{padding:0;font-size:1rem}
+  .ext::after{content:" (" attr(href) ")";font:400 .62rem var(--mono);letter-spacing:0}
+  .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.2rem;margin-left:calc(var(--c1) + var(--gap));border-top-width:1px}
+  .links li{border:0}
+  .links a{display:block;padding:.25rem 0 0}
+  .links .u{display:block}
+  .colophon{padding-bottom:0}
+  .colophon>.row{border-top:1.5px solid var(--ink);padding-top:.3rem}
+  .close{margin-top:.3rem;border-top-width:3px;padding-top:.25rem;align-items:center}
+  .close>.cr{grid-column:1/3;grid-row:1}
+  .close>.eq{grid-column:3;grid-row:1;display:flex;align-items:center;column-gap:.4rem}
+  .eq .mk{width:1rem;height:1rem}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ariel German",
+  "url": "https://arielgerman.com/",
+  "sameAs": ["https://www.linkedin.com/in/arieljgerman", "https://www.storiesbyariel.com/"],
+  "knowsAbout": ["Software engineering", "Payments infrastructure", "Point-of-sale software", "AI agents", "Photography"],
+  "knowsLanguage": ["en", "es"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="m-neq" viewBox="0 0 64 64"><path d="M5 19h54v9H5zM5 36h54v9H5z"/><path d="M20.5 61 43.5 3" fill="none" stroke="currentColor" stroke-width="9"/></symbol>
+  <symbol id="m-eq" viewBox="0 0 64 64"><path d="M5 19h54v9H5zM5 36h54v9H5z"/></symbol>
+  <symbol id="m-dash" viewBox="0 0 64 64"><path d="M12 27.5h40v9H12z"/></symbol>
+</svg>
+
+<header class="mast wrap">
+  <div>
+    <h1>Ariel German</h1>
+    <p class="desc">Engineer. Operator. Photographer.</p>
+  </div>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#ai">AI</a></li>
+      <li><a href="#photography">Photography</a></li>
+      <li><a href="#elsewhere">Elsewhere</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero wrap" aria-label="The question">
+  <div class="top">
+    <p class="thesis"><span class="ln"><span class="w">What’s</span> <span class="w">actually</span></span> <span class="ln"><span class="w">broken</span> <span class="w">here?</span></span></p>
+    <p class="neq">
+      <span>Expected</span>
+      <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><path d="M5 19h54v9H5zM5 36h54v9H5z" fill="currentColor"/><path class="slash" d="M20.5 61 43.5 3" pathLength="1" fill="none" stroke="currentColor" stroke-width="9"/></svg>
+      <span class="vh">does not equal</span>
+      <span>actual</span>
+    </p>
+  </div>
+  <div class="heads" aria-hidden="true"><span>Posted</span> <span>Entry</span> <span>Memo</span></div>
+  <div class="row first">
+    <p class="k yr">2014</p>
+    <div class="v">
+      <p class="lede">I’ve asked that question for a living since 2014. First on a support desk for point-of-sale software, then in QA, then running the company’s operations and leading development of its platform. In 2020 I moved to Modern Treasury, a payments infrastructure company. These days I ask it with a team of AI agents.</p>
+      <p class="out"><a class="ext" rel="me" href="https://www.linkedin.com/in/arieljgerman">LinkedIn<span class="ar" aria-hidden="true"> ↗</span></a> <a class="ext" rel="me" href="https://www.storiesbyariel.com/">Stories by Ariel<span class="ar" aria-hidden="true"> ↗</span></a></p>
+    </div>
+    <figure class="x memo">
+      <pre><code>console.log(`${problemSolving}${me}`) <span class="nb">=&gt; "Good Times"</span></code></pre>
+      <figcaption>My LinkedIn headline in 2019.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec wrap" id="method" aria-labelledby="method-h">
+  <div class="head solo">
+    <p class="folio">Folio 1</p>
+    <h2 id="method-h">How I <span class="nw">solve problems</span></h2>
+    <p class="lede">My résumé used to open with “Passionate about problem solving.” In practice it comes down to four habits.</p>
+  </div>
+  <div class="heads" aria-hidden="true"><span>No.</span> <span>Habit</span> <span>See</span></div>
+  <ol class="entries num" role="list">
+    <li class="row">
+      <span class="k no" aria-hidden="true">1</span>
+      <div class="v">
+        <h3>Start where it hurts.</h3>
+        <p>My first software job was the support desk. The person a system just failed will tell you more than any dashboard.</p>
+      </div>
+      <p class="x see"><b>See</b> <span><a href="#cs-support">2014 · Customer support<span class="ar" aria-hidden="true"> ↓</span></a></span></p>
+    </li>
+    <li class="row">
+      <span class="k no" aria-hidden="true">2</span>
+      <div class="v">
+        <h3>Follow it upstream.</h3>
+        <p>A ticket is a symptom. The cause usually sits further back: <span class="nw">a missing</span> test, a confusing screen, a process nobody owns.</p>
+      </div>
+      <p class="x see"><b>See</b> <span><a href="#cs-qa">2014 · QA<span class="ar" aria-hidden="true"> ↓</span></a> <a href="#cs-ops">2016 · Operations<span class="ar" aria-hidden="true"> ↓</span></a></span></p>
+    </li>
+    <li class="row">
+      <span class="k no" aria-hidden="true">3</span>
+      <div class="v">
+        <h3>Fix the class, <span class="nw">not the case.</span></h3>
+        <p>A script that clicks through the app the way a cashier would. <span class="nw">A deploy</span> pipeline. <span class="nw">A number</span> every team answers for. <span class="nw">A good</span> fix makes the next ten <span class="nw">problems impossible.</span></p>
+      </div>
+      <p class="x see"><b>See</b> <span><a href="#cs-qa">2014 · QA<span class="ar" aria-hidden="true"> ↓</span></a> <a href="#cs-backend">2017 · Back end<span class="ar" aria-hidden="true"> ↓</span></a> <a href="#cs-ops">2016 · Operations<span class="ar" aria-hidden="true"> ↓</span></a></span></p>
+    </li>
+    <li class="row">
+      <span class="k no" aria-hidden="true">4</span>
+      <div class="v">
+        <h3>Write it down.</h3>
+        <p>Procedures for people, rules and decision logs for agents. If the fix lives in one head, it isn’t fixed.</p>
+      </div>
+      <p class="x see"><b>See</b> <span><a href="#cs-ops">2016 · Operations<span class="ar" aria-hidden="true"> ↓</span></a> <a href="#layer-memory">AI · Memory<span class="ar" aria-hidden="true"> ↓</span></a></span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="sec wrap" id="work" aria-labelledby="work-h">
+  <div class="head">
+    <p class="folio">Folio 2</p>
+    <h2 id="work-h">CellSmart POS</h2>
+    <p class="dates">2014 to 2020</p>
+    <p class="what">Point-of-sale software for wireless retailers.</p>
+    <p class="arc">Support desk, to operations, <span class="nw">to leading development.</span></p>
+    <p class="lede">I joined CellSmart on the support desk. Six years later I was running operations and leading development of the platform. The job never really changed: something a store depends on has stopped working. Find out why, and make sure it doesn’t happen to the next store.</p>
+  </div>
+  <div class="heads" aria-hidden="true"><span>Posted</span> <span>Entry</span> <span>Figures</span></div>
+  <ol class="entries" role="list">
+    <li class="row" id="cs-support">
+      <p class="k yr">2014</p>
+      <div class="v">
+        <h3>Customer support.</h3>
+        <p>Trained staff and clients on the product, troubleshot the software and the point-of-sale hardware, ran remote installs, and recorded the training videos.</p>
+      </div>
+    </li>
+    <li class="row" id="cs-qa">
+      <p class="k yr">2014</p>
+      <div class="v">
+        <h3>QA, <span class="nw">alongside support.</span></h3>
+        <p>Wrote Sikuli scripts in Python to test the desktop app’s interface, hardened its SQL against injection, wrote use cases, and pitched interface fixes with mockups.</p>
+      </div>
+    </li>
+    <li class="row" id="cs-ops">
+      <p class="k yr">2016</p>
+      <div class="v">
+        <h3>Operations manager, later chief <span class="nw">operations officer.</span></h3>
+        <p>Ran daily operations across sales, development, marketing and support: <span class="nw">a remote</span> team of 25 to 30. Defined each role, wrote the operating procedures, set KPIs for every department, and took the problems the support reps and their managers couldn’t solve. Customer retention went up 25%.</p>
+      </div>
+      <dl class="x figs">
+        <div><dt>Remote team</dt> <dd>25–30</dd></div>
+        <div><dt>Customer retention</dt> <dd>+25%</dd></div>
+      </dl>
+    </li>
+    <li class="row" id="cs-backend">
+      <p class="k yr">2017</p>
+      <div class="v">
+        <h3>Led back-end development of <span class="nw">the platform.</span></h3>
+        <p>Designed the database schema and built the REST API behind the retail suite in Node.js, Express and MySQL. Integrated Stripe (Connect and Terminal), Twilio and SendGrid, set up continuous deployment, and mentored junior developers.</p>
+      </div>
+    </li>
+    <li class="row" id="cs-frontend">
+      <p class="k yr">2018</p>
+      <div class="v">
+        <h3>Led front-end development of <span class="nw">POS v4.</span></h3>
+        <p>The goal was a modular, web-based point of sale: modular so it could serve more than one industry, web-based so owners could reach their data from any device. Built mobile-first in Vue as micro frontends and a PWA, with Dejavoo and PAX card-reader integrations and a marketplace for paid add-ons. Three clients went to production: Terminal, Back Office and MVNO.</p>
+      </div>
+      <dl class="x figs">
+        <div><dt>Clients in production</dt> <dd>3</dd></div>
+      </dl>
+    </li>
+  </ol>
+  <div class="row total">
+    <p class="k lab">Total</p>
+    <p class="v yr">2014 to 2020</p>
+    <dl class="x figs">
+      <div><dt>Years</dt> <dd>6</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec wrap" id="modern-treasury" aria-labelledby="mt-h">
+  <div class="head">
+    <p class="folio">Folio 3</p>
+    <h2 id="mt-h">Modern Treasury</h2>
+    <p class="dates">Joined 2020</p>
+    <p class="what">Payments infrastructure.</p>
+    <p class="lede">Modern Treasury’s API and web app automate how businesses initiate, approve and reconcile payments over bank rails such as ACH, wire and RTP.</p>
+  </div>
+  <div class="heads" aria-hidden="true"><span>Posted</span> <span>Entry</span> <span>Reference</span></div>
+  <ol class="entries" role="list">
+    <li class="row">
+      <p class="k yr">2020</p>
+      <div class="v">
+        <h3>Software engineer, later <span class="nw">engineering manager.</span></h3>
+        <p>At CellSmart, payments were one feature of the product: card readers, Stripe, disputes. At Modern Treasury they are the product. <span class="nw">I joined</span> in 2020 as a software engineer and later became an engineering manager.</p>
+      </div>
+    </li>
+    <li class="row">
+      <p class="k yr">2022</p>
+      <div class="v">
+        <h3>Journal article.</h3>
+        <p>In March 2022 the company’s journal published “How Incoming Payment Details Work” under my byline. It explains the notice a business gets when someone else sends it money, and what that makes possible before the funds settle: seeing the details, starting a return, planning for the cash.</p>
+      </div>
+      <p class="x ref"><a class="ext" href="https://www.moderntreasury.com/journal/how-incoming-payment-details-work">Read “How Incoming Payment Details Work”<span class="ar" aria-hidden="true"> ↗</span></a></p>
+    </li>
+  </ol>
+</section>
+
+<section class="sec wrap" id="ai" aria-labelledby="ai-h">
+  <div class="head">
+    <p class="folio">Folio 4</p>
+    <h2 id="ai-h"><span class="nw">Now I ask it</span> <span class="nw">with agents</span></h2>
+    <p class="dates">As of December 2026.</p>
+    <p class="lede">On my own projects I now work through teams of AI agents. <span class="nw">I set</span> them up the way I once set up departments: narrow roles, written rules, review that scales with risk, and one person who answers for the result.</p>
+  </div>
+  <h3 class="sub">The eight layers <span class="nw">I keep rebuilding</span></h3>
+  <div class="heads l3" aria-hidden="true"><span>No.</span> <span>Layer</span> <span>How it works</span></div>
+  <ol class="entries num layers" role="list">
+    <li>
+      <span class="no" aria-hidden="true">1</span>
+      <h4>Front door.</h4>
+      <p>One coordinating agent I talk to. It routes each problem to the role that owns it.</p>
+    </li>
+    <li>
+      <span class="no" aria-hidden="true">2</span>
+      <h4>Roles.</h4>
+      <p>Narrow agents, split like departments: builder, reviewer, QA, security red <span class="nw">team, operations.</span></p>
+    </li>
+    <li>
+      <span class="no" aria-hidden="true">3</span>
+      <h4>Review.</h4>
+      <p>It scales with risk. Code gets two independent agent reviews, documents get one, and the agent that wrote a change never approves it.</p>
+    </li>
+    <li id="layer-memory">
+      <span class="no" aria-hidden="true">4</span>
+      <h4>Memory.</h4>
+      <p>Decisions are numbered and written down once, so agents cite them instead of deciding again. Open questions live in one file.</p>
+    </li>
+    <li>
+      <span class="no" aria-hidden="true">5</span>
+      <h4>Intake.</h4>
+      <p>New work lands in a queue before anyone acts on it. An issue filed by an agent is a message to triage, not an order.</p>
+    </li>
+    <li>
+      <span class="no" aria-hidden="true">6</span>
+      <h4>Gates.</h4>
+      <p>Agents research, build, review and merge routine changes once the checks pass. Anything that spends, sends, books or shares waits for my yes.</p>
+    </li>
+    <li>
+      <span class="no" aria-hidden="true">7</span>
+      <h4>Rhythm.</h4>
+      <p>Work is dispatched on a schedule and keeps going overnight. <span class="nw">A daily</span> summary shows what moved and what needs me.</p>
+    </li>
+    <li>
+      <span class="no" aria-hidden="true">8</span>
+      <h4>Improve.</h4>
+      <p>An agent audits how the agents themselves are used. Every finding has to end as a changed rule or an automated check, not a memo.</p>
+    </li>
+  </ol>
+
+  <div class="notes">
+    <div class="row note">
+      <h3 class="k lab">In practice</h3>
+      <p class="v">Many Claude Code sessions running in parallel: <span class="nw">a parent</span> session that spawns children to clear every open ticket in a repository on one branch, and separate sessions whose only job is to review before a release. <span class="nw">I talk</span> more than I type. My agents treat what I say as thinking, and start work only on a <span class="nw">clear go-ahead.</span></p>
+    </div>
+    <div class="row note">
+      <h3 class="k lab">Routing</h3>
+      <p class="v">I keep a routing guide: send each job to the cheapest model that does it well, save the frontier models for the hard and long jobs, and keep private data on local models or accounts I pay for.</p>
+    </div>
+    <div class="row note">
+      <h3 class="k lab">Tools</h3>
+      <p class="v">Claude and Claude Code, with work landing as GitHub pull requests under CI.</p>
+    </div>
+  </div>
+
+  <div class="tacct">
+    <h3>What’s actually <span class="nw">broken here?</span></h3>
+    <div>
+      <h4>What auditing my <span class="nw">own setup found</span></h4>
+      <ul role="list">
+        <li><svg class="mk" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true" focusable="false"><use href="#m-dash"/></svg><span>Long-lived agent threads spent most of their effort re-reading their own history.</span></li>
+        <li><svg class="mk" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true" focusable="false"><use href="#m-dash"/></svg><span>A stronger model reviewing second kept finding blockers the first review <span class="nw">had approved.</span></span></li>
+        <li><svg class="mk" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true" focusable="false"><use href="#m-dash"/></svg><span>Four different roles were tracking the same status.</span></li>
+      </ul>
+    </div>
+    <div class="open">
+      <h4>What still breaks</h4>
+      <ul role="list">
+        <li><svg class="mk" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true" focusable="false"><use href="#m-neq"/></svg><span>AI has no sense of time. <span class="nw">A new</span> idea and an old decision both arrive as “now”.</span></li>
+        <li><svg class="mk" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true" focusable="false"><use href="#m-neq"/></svg><span>Something appearing in the chat doesn’t <span class="nw">mean I’ve read it.</span></span></li>
+        <li><svg class="mk" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true" focusable="false"><use href="#m-neq"/></svg><span>Open questions get lost and come back.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="plate" id="photography" aria-labelledby="photo-h">
+  <div class="wrap">
+    <div class="frame">
+      <div class="head">
+        <p class="folio">Folio 5</p>
+        <h2 id="photo-h">Stories by Ariel</h2>
+        <p class="dates">Photography</p>
+        <p class="aside">Out of order. This came first.</p>
+        <p class="big">I was paid to take pictures before I was paid to work in software: portraits of guests, arranging groups large and small.</p>
+        <p class="rest">At CellSmart I recorded and edited the training videos. Today my photographs live at Stories by Ariel: headshots, portraits and events.</p>
+      </div>
+      <!-- Photographs: a ul.plates of three to six li > figure > img (4:5, lazy), figcaption optional, goes here. -->
+      <ul class="cap" role="list" aria-label="Sections of the photo site">
+        <li><span aria-hidden="true">01</span> Events</li>
+        <li><span aria-hidden="true">02</span> Headshots</li>
+        <li><span aria-hidden="true">03</span> Moments</li>
+        <li><span aria-hidden="true">04</span> Places</li>
+        <li><span aria-hidden="true">05</span> My Life</li>
+      </ul>
+      <p class="cta"><a class="ext" rel="me" href="https://www.storiesbyariel.com/">See the photographs <span class="nw">at storiesbyariel.com</span><span class="ar" aria-hidden="true"> ↗</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="elsewhere" aria-labelledby="else-h">
+  <div class="head solo">
+    <p class="folio">Folio 6</p>
+    <h2 id="else-h">Elsewhere</h2>
+    <p class="lede">The best way to reach me is LinkedIn. <span class="nw">I work</span> in English and Spanish.</p>
+  </div>
+  <ul class="links" role="list">
+    <li><a rel="me" href="https://www.linkedin.com/in/arieljgerman"><span class="n">LinkedIn<span class="ar" aria-hidden="true"> ↗</span></span> <span class="u">linkedin.com/in/arieljgerman</span></a></li>
+    <li><a rel="me" href="https://www.storiesbyariel.com/"><span class="n">Stories by Ariel<span class="ar" aria-hidden="true"> ↗</span></span> <span class="u">storiesbyariel.com</span></a></li>
+    <li><a href="https://github.com/ariel-dev/arielgerman.com"><span class="n">Source for this site<span class="ar" aria-hidden="true"> ↗</span></span> <span class="u">github.com/ariel-dev/arielgerman.com</span></a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="colophon wrap">
+  <div class="head solo">
+    <p class="folio">Folio 7</p>
+    <h2>Colophon</h2>
+  </div>
+  <div class="row">
+    <p class="k lab">In words</p>
+    <p class="v words">One page. No JavaScript, no cookies, no trackers, nothing loaded from anyone else’s servers.</p>
+    <div class="x">
+      <p class="lab" id="tally-l">In figures</p>
+      <dl class="figs" aria-labelledby="tally-l">
+        <div><dt>Pages</dt> <dd>1</dd></div>
+        <div><dt>JavaScript</dt> <dd>0</dd></div>
+        <div><dt>Cookies</dt> <dd>0</dd></div>
+        <div><dt>Trackers</dt> <dd>0</dd></div>
+        <div><dt>Third-party requests</dt> <dd>0</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="close">
+    <p class="eq"><span>Expected</span> <svg class="mk" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" focusable="false"><use href="#m-eq"/></svg><span class="vh">equals</span> <span>actual</span></p>
+    <p class="cr">© 2026 Ariel German</p>
+    <p class="up"><a href="#main">Back to top</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Does not equal</title>
+  <rect width="32" height="32" rx="5" fill="#edf1e8"/>
+  <path d="M5 10h22v4.5H5zM5 17.5h22V22H5z" fill="#14201a"/>
+  <path d="M11.5 28.5 20.5 3.5" fill="none" stroke="#b3261e" stroke-width="4.5"/>
+</svg>
