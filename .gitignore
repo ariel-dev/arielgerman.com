@@ -1,0 +1,13 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Never commit local tooling output or secrets
+node_modules/
+.env
+.env.*
+*.log
+/shots/
