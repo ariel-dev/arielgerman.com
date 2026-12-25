@@ -4,7 +4,8 @@
 #
 # The full content policy lives in each page's <meta> tag, because it carries
 # the hash of that page's inline CSS. The Content-Security-Policy header below
-# only adds frame-ancestors, the one directive a <meta> policy cannot express.
+# adds frame-ancestors, which a <meta> policy cannot express, and repeats the
+# bans on script, plugins, <base> and forms for every response.
 
 /*
   Strict-Transport-Security: max-age=31536000
@@ -13,8 +14,8 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), usb=(), xr-spatial-tracking=()
-  Content-Security-Policy: frame-ancestors 'none'
+  Content-Security-Policy: script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
-# Font files never change under the same name, so browsers may keep them.
+# Browsers keep a font for a year without asking again: a changed font needs a new file name.
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable

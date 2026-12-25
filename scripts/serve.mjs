@@ -9,7 +9,7 @@
  * as the deployed site. It binds to loopback only.
  */
 import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, realpath, stat } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,6 +69,9 @@ export async function startServer(dir = '.', port = 4173, { quiet = false } = {}
       return send(405, 'Method Not Allowed', { Allow: 'GET, HEAD' });
     }
 
+    // Answer only to local names, so a web page cannot reach this server through DNS tricks.
+    if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/i.test(req.headers.host ?? '')) return send(421, 'Misdirected Request');
+
     let pathname;
     try {
       pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -86,7 +89,11 @@ export async function startServer(dir = '.', port = 4173, { quiet = false } = {}
     if (file !== root && !file.startsWith(root + sep)) return send(403, 'Forbidden', headers);
 
     try {
+      // .git, .env and other dot-files are never part of the site.
+      if (/(^|[\\/])\./.test(pathname)) throw new Error('hidden');
       if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+      // A symbolic link must not lead out of the site root either.
+      if (!(await realpath(file)).startsWith((await realpath(root)) + sep)) throw new Error('outside');
       const body = await readFile(file);
       send(200, body, { ...headers, 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });
     } catch {

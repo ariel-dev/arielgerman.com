@@ -115,7 +115,9 @@ const { chromium } = loadPlaywright();
 const { address, close } = await startServer(root, 0, { quiet: true });
 const browser = await chromium.launch();
 try {
-  const context = await browser.newContext({ deviceScaleFactor: 1 });
+  const context = await browser.newContext({ deviceScaleFactor: 1, javaScriptEnabled: false });
+  // Drawing needs nothing but the local fonts.
+  await context.route('**/*', (route) => (route.request().url().startsWith(`${address}/`) ? route.fallback() : route.abort()));
   const page = await context.newPage();
 
   // Serve the card from the site's own origin so the relative font URLs resolve.

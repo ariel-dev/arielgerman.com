@@ -14,6 +14,12 @@
  *   - every local file reference and every #fragment resolves
  *   - images carry alt text and intrinsic dimensions
  *   - page-weight budgets hold
+ * Stand-alone .svg files must be inert, and _headers must not carry a policy that
+ * would block the page's own stylesheet or fonts.
+ *
+ * The page's opening tags are matched exactly, because a browser ignores a policy
+ * <meta> that is commented out or pushed out of <head>. This is a guard against
+ * mistakes, not a full HTML parser: the policy itself is what stops hostile markup.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -44,16 +50,11 @@ const attr = (tag, name) => {
   return m ? (m[1] ?? m[2] ?? m[3]) : null;
 };
 const isExternal = (url) => /^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(url);
-const CSP_META = /<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"\s*\/?>/i;
-
-function parseCsp(content) {
-  const map = new Map();
-  for (const part of content.split(';')) {
-    const [name, ...values] = part.trim().split(/\s+/).filter(Boolean);
-    if (name) map.set(name.toLowerCase(), values);
-  }
-  return map;
-}
+// [ \t\n] and not \s: \s also matches characters (no-break space) that end <head> in a browser.
+const PROLOGUE = /^<!doctype html>[ \t\n]*<html lang="[a-z-]+">[ \t\n]*<head>[ \t\n]*<meta charset="utf-8">[ \t\n]*<meta name="viewport" content="[^"<>]*">[ \t\n]*<meta http-equiv="Content-Security-Policy" content="([^"<>&]*)">/di;
+// The one policy the site uses. font-src is optional for pages without fonts.
+const policy = (hashes, fonts) =>
+  `default-src 'none'; style-src ${hashes.length ? [...new Set(hashes)].join(' ') : "'none'"}; img-src 'self'; ${fonts ? "font-src 'self'; " : ''}base-uri 'none'; form-action 'none'`;
 
 // The origin the site is published at, read from index.html's canonical link.
 let siteOrigin = null;
@@ -85,54 +86,29 @@ function checkHtml(file) {
 
   if (html.includes('\r')) fail(file, 'contains CR characters; use LF line endings (CSP hashes are computed on LF text)');
 
-  // ---- inline styles and their hashes ------------------------------------
-  const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]);
-  const hashes = styles.map(sha256);
-
-  const cspMatch = html.match(CSP_META);
-  if (!cspMatch) {
-    fail(file, 'missing <meta http-equiv="Content-Security-Policy" content="...">');
-  } else {
-    let csp = parseCsp(cspMatch[1]);
-
-    if (fix) {
-      const kept = (csp.get('style-src') ?? []).filter((v) => !v.startsWith("'sha256-"));
-      const next = [...new Set([...kept, ...hashes])];
-      csp.set('style-src', next.length ? next : ["'none'"]);
-      if (hashes.length) csp.set('style-src', next.filter((v) => v !== "'none'"));
-      const content = [...csp].map(([k, v]) => [k, ...v].join(' ')).join('; ');
-      if (content !== cspMatch[1]) {
-        html = html.replace(CSP_META, (tag) => tag.replace(cspMatch[1], content));
-        writeFileSync(path, html);
-        notes.push(`${file}: rewrote CSP style hashes`);
-      }
-      csp = parseCsp(content);
-    }
-
-    const defaultSrc = csp.get('default-src') ?? [];
-    if (defaultSrc.join(' ') !== "'none'") fail(file, `CSP default-src must be 'none' (found: ${defaultSrc.join(' ') || 'nothing'})`);
-    if (csp.has('script-src') && csp.get('script-src').join(' ') !== "'none'") fail(file, "CSP script-src must be absent or 'none'");
-    for (const [name, values] of csp) {
-      for (const v of values) {
-        if (/unsafe-inline|unsafe-eval|unsafe-hashes/.test(v)) fail(file, `CSP ${name} uses ${v}`);
-        if (v === '*' || /^https?:$/.test(v) || v === 'data:' || v === 'blob:') fail(file, `CSP ${name} is too broad (${v})`);
-      }
-    }
-    for (const required of ['base-uri', 'form-action']) {
-      if ((csp.get(required) ?? []).join(' ') !== "'none'") fail(file, `CSP ${required} must be 'none'`);
-    }
-    const styleSrc = csp.get('style-src') ?? [];
-    hashes.forEach((hash, i) => {
-      if (!styleSrc.includes(hash)) fail(file, `inline <style> #${i + 1} is not allowed by the CSP; run: node scripts/check.mjs --fix`);
-    });
-    for (const v of styleSrc) {
-      if (v.startsWith("'sha256-") && !hashes.includes(v)) fail(file, `CSP lists a style hash that matches nothing (${v}); run: node scripts/check.mjs --fix`);
-    }
-
-    const cspAt = html.search(CSP_META);
-    const firstLoad = html.search(/<(?:style|link|script|img|source)\b/i);
-    if (firstLoad !== -1 && firstLoad < cspAt) fail(file, 'the CSP <meta> must come before any <style>, <link>, <script> or <img>');
+  // ---- the policy, and the hashes of the inline styles it allows ------------
+  const start = html.match(PROLOGUE);
+  if (!start) {
+    fail(file, 'must begin with doctype, <html lang>, <head>, charset, viewport and the CSP <meta>, with nothing in between');
+    return;
   }
+  // Only a comment-free prologue precedes this point, so comments can be blanked safely here.
+  // A comment that mentions <style> must not be mistaken for a stylesheet.
+  const styles = [...html.matchAll(/<!--[\s\S]*?-->|<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)].map((m) => m[1]).filter((css) => css !== undefined);
+  const hashes = styles.map(sha256);
+  const expected = policy(hashes, styles.some((css) => /@font-face/i.test(css)));
+  if (start[1] !== expected) {
+    if (fix) {
+      const [from, to] = start.indices[1];
+      html = html.slice(0, from) + expected + html.slice(to);
+      writeFileSync(path, html);
+      notes.push(`${file}: rewrote the CSP`);
+    } else {
+      fail(file, `CSP does not match this page; run: node scripts/check.mjs --fix\n             expected: ${expected}`);
+    }
+  }
+  // <meta http-equiv="refresh"> could send visitors elsewhere, and no policy stops that.
+  if ((html.match(/http-equiv/gi) ?? []).length !== 1) fail(file, 'http-equiv may appear only once (the CSP <meta>)');
 
   // ---- everything below reads the document without comments ----------------
   const doc = html.replace(/<!--[\s\S]*?-->/g, '');
@@ -149,7 +125,8 @@ function checkHtml(file) {
   else if (description[1].length < 50 || description[1].length > 170) warn(file, `meta description is ${description[1].length} characters (aim for 50-170)`);
 
   // ---- no script, no inline style, no handlers -----------------------------
-  for (const m of doc.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+  if ((doc.match(/<script\b/gi) ?? []).length !== (doc.match(/<script type="application\/ld\+json">/g) ?? []).length) fail(file, 'contains a <script> that is not a plain JSON-LD data block');
+  for (const m of doc.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
     const type = attr(`<script${m[1]}>`, 'type');
     if (type !== 'application/ld+json' || attr(`<script${m[1]}>`, 'src')) {
       fail(file, 'contains a <script>; this site ships no JavaScript (JSON-LD data blocks are the only exception)');
@@ -163,8 +140,8 @@ function checkHtml(file) {
   }
   for (const tag of tags) {
     const name = tag.match(/^<([a-zA-Z0-9-]+)/)[1].toLowerCase();
-    if (/\sstyle\s*=/i.test(tag)) fail(file, `inline style attribute on <${name}> (blocked by the CSP): ${tag.slice(0, 80)}`);
-    if (/\son[a-z]+\s*=/i.test(tag)) fail(file, `inline event handler on <${name}>: ${tag.slice(0, 80)}`);
+    if (/[\s"'\/]style\s*=/i.test(tag)) fail(file, `inline style attribute on <${name}> (blocked by the CSP): ${tag.slice(0, 80)}`);
+    if (/[\s"'\/]on[a-z]+\s*=/i.test(tag)) fail(file, `inline event handler on <${name}>: ${tag.slice(0, 80)}`);
     if (/javascript:/i.test(tag)) fail(file, `javascript: URL in <${name}>`);
     if (['iframe', 'object', 'embed', 'form', 'base'].includes(name)) fail(file, `<${name}> is not allowed`);
   }
@@ -290,7 +267,7 @@ if (!existsSync(join(root, 'index.html'))) {
 }
 
 // index.html first: its canonical link tells the other checks where the site lives.
-const pages = readdirSync(root).filter((f) => f.endsWith('.html')).sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
+const pages = walk(root).map((f) => relative(root, f)).filter((f) => f.endsWith('.html')).sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
 for (const file of pages) checkHtml(file);
 
 // ---- sitemap.xml and robots.txt must agree with the pages that exist ----------
@@ -320,7 +297,23 @@ for (const f of fonts) if (!/\.woff2$/i.test(f)) fail(relative(root, f), 'ship f
 for (const f of all) {
   const name = relative(root, f);
   if (/\.(js|mjs|php)$/i.test(name) && !name.startsWith('scripts/')) fail(name, 'executable code outside scripts/ would be published with the site');
+  if (/\.(html?|xhtml)$/i.test(name) && !name.endsWith('.html')) fail(name, 'name pages .html so that they are checked');
+  if (/\.svg$/i.test(name) && /<script|<foreignObject|<!DOCTYPE|<\?|[\s"'\/]on[a-z]+\s*=|(?:href|src)\s*=|url\(|@import|javascript:/i.test(readFileSync(f, 'utf8'))) {
+    fail(name, 'svg files must be plain drawings: no script, handlers, links or external references');
+  }
   if (/(^|\/)\.DS_Store$/.test(name)) fail(name, 'remove .DS_Store');
+}
+
+for (const name of ['.nojekyll', '404.html', '_headers', 'robots.txt', 'sitemap.xml', 'assets/fonts/LICENSE.txt']) {
+  if (!existsSync(join(root, name))) fail(name, 'is missing');
+}
+// A header policy applies on top of the <meta> one, so it may only add bans that the page never needs.
+if (existsSync(join(root, '_headers'))) {
+  for (const m of readFileSync(join(root, '_headers'), 'utf8').matchAll(/^\s+Content-Security-Policy:(.*)$/gim)) {
+    for (const part of m[1].split(';').map((p) => p.trim()).filter(Boolean)) {
+      if (!/^(script-src|object-src|base-uri|form-action|frame-ancestors) 'none'$/.test(part)) fail('_headers', `Content-Security-Policy may not carry "${part}"; it would override the pages' own policy`);
+    }
+  }
 }
 
 for (const line of notes) console.log(`  ${line}`);

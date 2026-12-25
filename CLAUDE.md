@@ -1,7 +1,7 @@
 # Working in this repository
 
 This is Ariel German's personal site: one static page, deliberately small.
-The whole site is `index.html` (markup plus one inline `<style>` block). There is no build step:
+The whole site is `index.html` (markup plus one inline `<style>` block) and a self-contained `404.html`. There is no build step:
 what is committed is what is served.
 
 ## Rules that keep it fast and secure
@@ -16,7 +16,10 @@ what is committed is what is served.
    `<style>` block inside the Content-Security-Policy `<meta>` tag. A stale hash means an unstyled page.
 6. **Run `node scripts/check.mjs` before every commit.** CI runs the same script. It enforces the
    rules above, the page-weight budgets, and that every link and file reference resolves.
-7. Every `<img>` needs `alt`, `width` and `height`; lazy-load anything below the first screen.
+7. **Never change a font file in place.** Hosts that read `_headers` cache fonts for a year. Give a changed
+   font a new file name; update `index.html`, `scripts/make-images.mjs` and `assets/fonts/LICENSE.txt`.
+8. **Everything committed is published**, including this file. No notes, screenshots or scratch files.
+9. Every `<img>` needs `alt`, `width` and `height`; lazy-load anything below the first screen.
 
 ## Content rules
 
@@ -29,7 +32,8 @@ what is committed is what is served.
 ## Commands
 
 ```sh
-node scripts/serve.mjs          # preview at http://127.0.0.1:4173 with production headers
+node scripts/serve.mjs          # preview at http://127.0.0.1:4173 with the headers from _headers
 node scripts/check.mjs          # verify
 node scripts/check.mjs --fix    # refresh the CSP style hash, then verify
+node scripts/make-images.mjs    # redraw og.png and the icons after changing the headline, colours or favicon.svg (needs Playwright)
 ```
